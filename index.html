@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dấu Chân Sách - Sổ Liên Lạc Điện Tử &amp; Hành Trình Đọc BookLab</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome & Google Fonts (Storybook & Color Painting Aesthetic) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            storybook: {
+              cream: '#FFFDF7',
+              parchment: '#F6EEDF',
+              warmYellow: '#FFD54F',
+              amberDark: '#D97706',
+              sageLight: '#E8F5E9',
+              sageDark: '#4CAF50',
+              skyLight: '#E0F7FA',
+              skyDark: '#00BCD4',
+              indigoLight: '#E8EAF6',
+              indigoDark: '#3F51B5',
+              rosePastel: '#FFE4E6',
+              coral: '#E07A5F',
+              vintageNavy: '#2C3E50',
+              barkBrown: '#5C4033'
+            },
+            level: {
+              l1: '#FFC107', // Explorer - Vàng
+              l2: '#00BCD4', // Builder - Xanh da trời
+              l3: '#3F51B5', // Tracker - Xanh dương
+              l4: '#4CAF50'  // Researcher - Xanh lá
+            }
+          },
+          fontFamily: {
+            hand: ['Patrick Hand', 'cursive'],
+            display: ['Comfortaa', 'cursive'],
+            sans: ['Quicksand', 'sans-serif']
+          },
+          boxShadow: {
+            sketch: '3.5px 4px 0px 0px #2C3E50',
+            sketchSm: '2px 2px 0px 0px #2C3E50',
+            sketchLg: '6px 8px 0px 0px #2C3E50',
+            glowYellow: '0 0 18px rgba(255, 193, 7, 0.65)',
+            glowGreen: '0 0 18px rgba(76, 175, 80, 0.65)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFDF7;
+      background-image: radial-gradient(#E8DEC8 1.3px, transparent 1.3px);
+      background-size: 22px 22px;
+      color: #2C3E50;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .sketch-card {
+      border: 2.5px solid #2C3E50;
+      border-radius: 22px;
+      background-color: #FFFFFF;
+      box-shadow: 3.5px 4px 0px 0px #2C3E50;
+    }
+
+    .sketch-btn {
+      border: 2.5px solid #2C3E50;
+      box-shadow: 3px 3px 0px 0px #2C3E50;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .sketch-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px 0px #2C3E50;
+    }
+
+    /* Winding Footprint Path Line Animation */
+    .footprint-path-line {
+      stroke-dasharray: 8, 12;
+      animation: footprintWalk 25s linear infinite;
+    }
+    @keyframes footprintWalk {
+      to { stroke-dashoffset: -500; }
+    }
+
+    /* Sách đã làm report (Sáng đèn) vs chưa làm (Đen trắng) */
+    .paw-card {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+    }
+    .paw-card:hover {
+      transform: scale(1.03) rotate(-1deg);
+    }
+    .book-lit {
+      background: linear-gradient(135deg, #FFFDF5 0%, #FFE082 100%);
+      border: 2.5px solid #2C3E50;
+      box-shadow: 0 0 16px rgba(255, 193, 7, 0.7), 3.5px 4px 0px 0px #2C3E50;
+    }
+    .book-unlit {
+      background-color: #ECEFF1;
+      border: 2px dashed #78909C;
+      filter: grayscale(100%);
+      opacity: 0.78;
+      box-shadow: 2px 2px 0px 0px #90A4AE;
+    }
+    .book-unlit:hover {
+      filter: grayscale(40%);
+      opacity: 1;
+      border-style: solid;
+      border-color: #2C3E50;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #F6EEDF; }
+    ::-webkit-scrollbar-thumb { background: #D97706; border-radius: 10px; }
+  </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen relative shadow-2xl border-x-4 border-storybook-vintageNavy bg-storybook-cream">
+
+  <!-- ================= MÀN HÌNH 1: ĐĂNG NHẬP / ĐĂNG KÝ THÀNH VIÊN MỚI ================= -->
+  <section id="authScreen" class="min-h-screen p-5 flex flex-col justify-between items-center relative z-50 bg-storybook-parchment">
+    <!-- Header Branding -->
+    <div class="text-center mt-5 space-y-2">
+      <div class="w-20 h-20 bg-storybook-warmYellow rounded-3xl sketch-card mx-auto flex items-center justify-center text-4xl shadow-sketchLg animate-bounce">
+        🐾
+      </div>
+      <h1 class="font-display font-extrabold text-xl text-storybook-vintageNavy tracking-tight">DẤU CHÂN SÁCH</h1>
+      <p class="font-hand text-lg font-bold text-amber-700">Sổ Liên Lạc Điện Tử &amp; Hành Trình Đọc BookLab</p>
+      <div id="authSyncStatus" class="inline-flex items-center space-x-1.5 bg-white px-3 py-1 rounded-full border border-storybook-vintageNavy text-[10px] font-bold text-sky-700">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span id="authSyncText">Đang kết nối cơ sở dữ liệu BookLab...</span>
+      </div>
+    </div>
+
+    <!-- Card Đăng nhập / Đăng ký -->
+    <div class="w-full sketch-card p-5 shadow-sketchLg bg-white my-auto space-y-4">
+      <div class="flex justify-around border-b-2 border-storybook-vintageNavy pb-2 text-xs font-bold">
+        <button type="button" onclick="toggleAuthTab('login')" id="tabBtnLogin" class="text-amber-600 border-b-2 border-amber-600 pb-1">
+          <i class="fa-solid fa-right-to-bracket mr-1"></i> Đăng Nhập
+        </button>
+        <button type="button" onclick="toggleAuthTab('register')" id="tabBtnRegister" class="text-gray-400 pb-1">
+          <i class="fa-solid fa-user-plus mr-1"></i> Đăng Ký Mới
+        </button>
+      </div>
+
+      <!-- FORM ĐĂNG NHẬP -->
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3">
+        <div>
+          <label class="text-[11px] font-bold text-storybook-vintageNavy">Tên đăng nhập (User_Name), Mã Reader hoặc SĐT:</label>
+          <input type="text" id="loginUserKey" required placeholder="Nhập User_Name, ID_Reader hoặc SĐT..." class="w-full text-xs p-2.5 sketch-card border-gray-400 focus:border-amber-500 outline-none">
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-storybook-vintageNavy">Mật khẩu (Password):</label>
+          <input type="password" id="loginPassword" placeholder="Nhập mật khẩu..." class="w-full text-xs p-2.5 sketch-card border-gray-400 focus:border-amber-500 outline-none">
+        </div>
+
+        <div id="loginAlertBox" class="hidden p-2 rounded-xl bg-rose-50 border border-coral text-[11px] font-bold text-coral"></div>
+
+        <!-- Danh sách tài khoản lấy từ CSDL để chọn nhanh -->
+        <div id="sampleUsersBox" class="p-2.5 bg-amber-50 rounded-xl border border-amber-300 text-[10px] space-y-1.5">
+          <p class="font-bold text-amber-800"><i class="fa-solid fa-users text-amber-600 mr-1"></i> Chọn nhanh Reader từ Google Sheet:</p>
+          <div id="sampleUsersChips" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+            <span class="text-gray-500 italic">Đang tải danh sách thành viên...</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-storybook-warmYellow sketch-btn py-3 text-xs font-bold text-storybook-vintageNavy uppercase tracking-wider flex items-center justify-center space-x-2">
+          <span>Vào Hành Trình Đọc</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- FORM ĐĂNG KÝ THÀNH VIÊN MỚI (MẶC ĐỊNH LEVEL 1 - EXPLORER) -->
+      <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-2.5 hidden">
+        <div>
+          <label class="text-[11px] font-bold text-storybook-vintageNavy">Họ và Tên Reader (Full_Name) *:</label>
+          <input type="text" id="regFullName" required placeholder="Ví dụ: Nguyễn Minh Khôi" class="w-full text-xs p-2 sketch-card border-gray-400 outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-bold text-storybook-vintageNavy">Tên đăng nhập *:</label>
+            <input type="text" id="regUserName" required placeholder="VD: minhkhoi" class="w-full text-xs p-2 sketch-card border-gray-400 outline-none">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-storybook-vintageNavy">Năm sinh:</label>
+            <input type="number" id="regBirthYear" placeholder="2016" min="2005" max="2023" class="w-full text-xs p-2 sketch-card border-gray-400 outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-bold text-storybook-vintageNavy">SĐT Phụ huynh *:</label>
+            <input type="tel" id="regPhone" required placeholder="098xxxxxxx" class="w-full text-xs p-2 sketch-card border-gray-400 outline-none">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-storybook-vintageNavy">Trạm BookLab:</label>
+            <select id="regStation" class="w-full text-xs p-2 sketch-card border-gray-400 outline-none">
+              <option value="BookLab SENDA">BookLab SENDA</option>
+              <option value="Trạm Bình Yên">Trạm Bình Yên</option>
+              <option value="BookLab Hạnh phúc">BookLab Hạnh phúc</option>
+              <option value="BookLab Eduee">BookLab Eduee</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-storybook-vintageNavy">Tên Phụ huynh (Parents_Name):</label>
+          <input type="text" id="regParentsName" placeholder="Họ tên bố/mẹ đồng hành" class="w-full text-xs p-2 sketch-card border-gray-400 outline-none">
+        </div>
+        <div>
+          <label class="text-[11px] font-bold text-storybook-vintageNavy">Mật khẩu đăng nhập *:</label>
+          <input type="password" id="regPassword" required placeholder="••••••••" class="w-full text-xs p-2 sketch-card border-gray-400 outline-none">
+        </div>
+
+        <div class="p-2 bg-amber-50 border border-amber-300 rounded-xl text-[10px] font-bold text-amber-900">
+          🌟 Thành viên mới đăng ký tự động khởi tạo ở <span class="underline">Level 1 - Explorer</span> và ghi trực tiếp vào Google Sheet!
+        </div>
+
+        <button id="btnSubmitRegister" type="submit" class="w-full bg-storybook-sageDark sketch-btn py-2.5 text-xs font-bold text-white uppercase tracking-wider">
+          <i class="fa-solid fa-user-check mr-1"></i> Đăng Ký Thành Viên L1 - Explorer
+        </button>
+      </form>
+    </div>
+
+    <div class="text-center text-[10px] text-gray-500 mt-3 mb-1">
+      © 2026 BookLab Readers • Quy đổi thù lao: 1 B-coin = 5 VNĐ
+    </div>
+  </section>
+
+  <!-- ================= MÀN HÌNH 2: DASHBOARD CHÍNH SAU KHI ĐĂNG NHẬP ================= -->
+  <div id="mainDashboard" class="hidden pb-24 pt-20">
+
+    <!-- TOP BAR CỐ ĐỊNH -->
+    <header class="fixed top-0 left-0 right-0 max-w-md mx-auto bg-storybook-parchment border-b-4 border-storybook-vintageNavy z-40 px-3.5 py-2.5 flex items-center justify-between shadow-md">
+      <!-- Hồ sơ Reader -->
+      <div class="flex items-center space-x-2.5 cursor-pointer" onclick="openProfileModal()">
+        <div class="relative shrink-0">
+          <img id="topAvatarImg" src="https://api.dicebear.com/7.x/bottts/svg?seed=BookLab" alt="Avatar" class="w-11 h-11 rounded-full border-2 border-storybook-vintageNavy bg-white shadow-sketchSm object-cover">
+          <span id="topLevelBadge" class="absolute -bottom-1 -right-1 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-storybook-vintageNavy bg-level-l1">L1</span>
+        </div>
+        <div class="min-w-0">
+          <h3 id="topUserName" class="font-display font-bold text-xs text-storybook-vintageNavy leading-tight truncate">
+            Reader BookLab
+          </h3>
+          <p id="topLevelTitle" class="text-[11px] font-bold text-amber-700 truncate">L1 - Explorer 🧭</p>
+        </div>
+      </div>
+
+      <!-- Nút Đồng bộ, Thông báo CTA & Đăng xuất -->
+      <div class="flex items-center space-x-1.5 shrink-0">
+        <button onclick="syncDatabase(true)" title="Đồng bộ dữ liệu mới từ Google Sheet" class="w-9 h-9 bg-storybook-skyLight sketch-btn rounded-xl flex items-center justify-center text-storybook-vintageNavy">
+          <i id="syncIcon" class="fa-solid fa-rotate text-sm"></i>
+        </button>
+
+        <button onclick="toggleNotifDropdown()" title="Thông báo thay đổi mới" class="relative w-9 h-9 bg-storybook-rosePastel sketch-btn rounded-xl flex items-center justify-center text-storybook-vintageNavy">
+          <i class="fa-solid fa-bell text-sm"></i>
+          <span id="notifBadgeCount" class="hidden absolute -top-1 -right-1 bg-coral text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-storybook-vintageNavy">0</span>
+        </button>
+
+        <button onclick="handleLogout()" title="Đăng xuất" class="w-9 h-9 bg-white sketch-btn rounded-xl flex items-center justify-center text-coral">
+          <i class="fa-solid fa-right-from-bracket text-xs"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- TRUNG TÂM THÔNG BÁO TỰ ĐỘNG (STATELESS - KHÔNG LƯU CSDL) -->
+    <div id="notifDropdown" class="hidden fixed top-16 right-4 max-w-xs w-80 bg-white sketch-card z-50 p-4 shadow-sketchLg">
+      <div class="flex justify-between items-center border-b-2 border-storybook-vintageNavy pb-2 mb-2.5">
+        <h4 class="font-display font-bold text-storybook-vintageNavy text-xs">
+          <i class="fa-solid fa-bullhorn text-amber-500 mr-1.5"></i> Thông Báo Nhiệm Vụ Mới
+        </h4>
+        <button onclick="toggleNotifDropdown()" class="text-xs text-gray-500 font-bold">✕</button>
+      </div>
+      <div id="notifListContainer" class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs">
+        <p class="text-gray-500 text-center py-3">Chưa có biến động mới trong phiên này.</p>
+      </div>
+    </div>
+
+    <!-- BANNER CTA NỔI KHI CÓ THAY ĐỔI MỚI (SÁCH MỚI / TOUR MỚI / TĂNG BCOINS) -->
+    <div id="liveCtaToast" class="hidden mx-3.5 mt-3 p-3 bg-storybook-rosePastel sketch-card shadow-sketch flex items-start justify-between gap-2">
+      <div class="flex items-start space-x-2">
+        <span id="liveCtaIcon" class="text-xl leading-none mt-0.5">📣</span>
+        <div>
+          <h4 id="liveCtaTitle" class="font-display font-bold text-xs text-storybook-vintageNavy">Tin mới từ BookLab!</h4>
+          <p id="liveCtaBody" class="text-[11px] font-semibold text-gray-700 mt-0.5"></p>
+        </div>
+      </div>
+      <button onclick="document.getElementById('liveCtaToast').classList.add('hidden')" class="text-xs font-bold text-gray-600 px-1">✕</button>
+    </div>
+
+    <!-- THẺ TIẾN ĐỘ CHINH PHỤC & VÍ THÙ LAO B-COINS -->
+    <section class="p-3.5 space-y-3">
+      <!-- Tiến độ chinh phục lộ trình đọc -->
+      <div class="bg-storybook-warmYellow/90 sketch-card p-3.5 shadow-sketch">
+        <div class="flex justify-between items-center mb-1.5">
+          <span class="bg-white text-storybook-vintageNavy font-bold text-[10px] uppercase px-2.5 py-0.5 rounded-full border border-storybook-vintageNavy">
+            <i class="fa-solid fa-shoe-prints text-amber-600 mr-1"></i> Tiến Độ Hành Trình
+          </span>
+          <span id="progressPercentBadge" class="bg-storybook-sageDark text-white text-[10px] font-bold px-2 py-0.5 rounded-lg border border-storybook-vintageNavy">
+            0%
+          </span>
+        </div>
+
+        <div class="w-full h-4 bg-white rounded-full border-2 border-storybook-vintageNavy overflow-hidden my-1.5">
+          <div id="progressBarFill" class="h-full bg-storybook-sageDark transition-all duration-500" style="width: 0%;"></div>
+        </div>
+
+        <p class="text-xs font-bold text-storybook-vintageNavy flex justify-between">
+          <span>Đã sáng đèn: <strong id="litBooksCountText" class="text-emerald-800">0 cuốn</strong></span>
+          <span>Tổng lộ trình: <strong id="totalBooksCountText">0 cuốn</strong></span>
+        </p>
+      </div>
+
+      <!-- Ví Thù Lao Độc Giả (1 B-coin = 5 VNĐ) -->
+      <div class="bg-storybook-skyLight sketch-card p-3.5 shadow-sketch flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 bg-storybook-warmYellow rounded-2xl border-2 border-storybook-vintageNavy shadow-sketchSm flex items-center justify-center text-xl">
+            🪙
+          </div>
+          <div>
+            <p class="text-[10px] font-bold text-gray-600 uppercase tracking-wider">Ví B-coins &amp; Thù Lao Đọc</p>
+            <h3 id="bcoinsDisplay" class="font-display font-extrabold text-base text-storybook-vintageNavy leading-none">
+              0 <span class="text-xs font-bold text-amber-600">B-coins</span>
+            </h3>
+            <p id="vndDisplay" class="text-xs font-bold text-sky-800 mt-0.5">
+              ≈ 0 VNĐ <span class="text-[10px] text-gray-600 font-normal">(1 B-coin = 5 VNĐ)</span>
+            </p>
+          </div>
+        </div>
+        <button onclick="switchTab('tab2')" class="bg-white sketch-btn text-[11px] font-bold px-2.5 py-2 text-storybook-vintageNavy hover:bg-storybook-warmYellow">
+          Lịch Tour 📅
+        </button>
+      </div>
+    </section>
+
+    <!-- NỘI DUNG CÁC TAB -->
+    <main class="px-3.5 pb-4">
+
+      <!-- TAB 1: LỘ TRÌNH DẤU CHÂN SÁCH (SẮP XẾP THEO SEQUENCE_ORDER) -->
+      <div id="tab1" class="tab-content space-y-3.5">
+        <div class="bg-storybook-parchment sketch-card p-3 text-center relative shadow-sketch">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-white font-bold text-[11px] px-3 py-0.5 rounded-full border border-storybook-vintageNavy shadow-sketchSm">
+            🐾 CON ĐƯỜNG DẤU CHÂN SÁCH
+          </span>
+          <p class="text-[11px] text-storybook-vintageNavy font-semibold mt-1">
+            Sách <strong>sáng đèn</strong> là sách đã làm Report. Nhấn vào từng dấu chân để viết Report &amp; nhận B-coins!
+          </p>
+
+          <!-- Bộ lọc tối giản -->
+          <div class="flex items-center justify-between gap-1.5 mt-2.5 pt-2 border-t border-storybook-vintageNavy/20">
+            <div class="flex gap-1">
+              <button onclick="setBookFilter('ALL')" id="btnFilterALL" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-storybook-warmYellow border border-storybook-vintageNavy">Tất cả</button>
+              <button onclick="setBookFilter('LIT')" id="btnFilterLIT" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-white border border-gray-400">✨ Sáng đèn</button>
+              <button onclick="setBookFilter('UNLIT')" id="btnFilterUNLIT" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-white border border-gray-400">⬜ Chưa đọc</button>
+            </div>
+            <select id="categorySelect" onchange="renderFootprintBooks()" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-white border border-storybook-vintageNavy max-w-[125px]">
+              <option value="ALL">Mọi thể loại</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Đường đi Dấu Chân Sách nối tiếp nhau -->
+        <div class="relative min-h-[420px] bg-white sketch-card p-3.5 shadow-sketch overflow-hidden">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 360 800" preserveAspectRatio="none" fill="none">
+            <path class="footprint-path-line" d="M 85 40 C 280 90, 280 180, 90 240 C -20 290, 290 360, 260 440 C 230 520, 70 560, 95 650 C 120 720, 260 750, 250 790" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+
+          <div id="footprintBooksList" class="relative z-10 space-y-4">
+            <p class="text-center text-xs text-gray-500 py-8 font-bold">Đang tải danh mục sách theo Sequence_Order...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LỊCH READING TOUR SẮP DIỄN RA -->
+      <div id="tab2" class="tab-content hidden space-y-3.5">
+        <div class="bg-storybook-rosePastel sketch-card p-3.5 text-center shadow-sketch">
+          <h3 class="font-display font-bold text-sm text-storybook-vintageNavy">🎫 READING TOUR SẮP DIỄN RA</h3>
+          <p class="text-[11px] text-storybook-vintageNavy font-semibold mt-0.5">
+            Ghé các Trạm BookLab tham gia tour đọc sách tương tác để săn thêm B-coins!
+          </p>
+        </div>
+
+        <div id="upcomingToursContainer" class="space-y-3">
+          <p class="text-center text-xs text-gray-500 py-6">Đang trích xuất lịch tour từ CSDL...</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: LỊCH SỬ BÀI REPORT & ĐIỂM SỐ ĐÃ CHẤM -->
+      <div id="tab3" class="tab-content hidden space-y-3.5">
+        <div class="bg-storybook-sageLight sketch-card p-3.5 text-center shadow-sketch">
+          <h3 class="font-display font-bold text-sm text-storybook-vintageNavy">📝 NHẬT KÝ READING REPORT CỦA TÔI</h3>
+          <p class="text-[11px] text-storybook-vintageNavy font-semibold mt-0.5">
+            Tổng hợp các bài báo cáo đọc sách đã nộp và điểm thưởng B-coins tự động
+          </p>
+        </div>
+
+        <div id="myReportsHistoryList" class="space-y-2.5">
+          <p class="text-center text-xs text-gray-500 py-6">Chưa có bài report nào.</p>
+        </div>
+      </div>
+
+      <!-- TAB 4: HỒ SƠ READER & TRẠM ĐỌC -->
+      <div id="tab4" class="tab-content hidden space-y-3.5">
+        <div class="bg-white sketch-card p-4 shadow-sketch space-y-3">
+          <div class="flex items-center space-x-3 border-b-2 border-storybook-vintageNavy pb-3">
+            <img id="tabProfileAvatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=BookLab" class="w-14 h-14 rounded-full border-2 border-storybook-vintageNavy">
+            <div>
+              <h4 id="tabProfileName" class="font-display font-bold text-sm text-storybook-vintageNavy">Reader</h4>
+              <p id="tabProfileId" class="text-[11px] font-mono text-gray-500">ID_Reader: R001</p>
+              <span id="tabProfileLevel" class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-storybook-warmYellow border border-storybook-vintageNavy">
+                L1 - Explorer
+              </span>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between border-b pb-1">
+              <span class="text-gray-500">Trạm sinh hoạt:</span>
+              <span id="tabProfileStation" class="font-bold text-storybook-vintageNavy">BookLab SENDA</span>
+            </div>
+            <div class="flex justify-between border-b pb-1">
+              <span class="text-gray-500">Phụ huynh:</span>
+              <span id="tabProfileParent" class="font-bold text-storybook-vintageNavy">-</span>
+            </div>
+            <div class="flex justify-between border-b pb-1">
+              <span class="text-gray-500">Số điện thoại:</span>
+              <span id="tabProfilePhone" class="font-bold text-storybook-vintageNavy">-</span>
+            </div>
+            <div class="flex justify-between border-b pb-1">
+              <span class="text-gray-500">Số B-coins tích lũy:</span>
+              <span id="tabProfileCoins" class="font-bold text-amber-600">0 B-coins</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-500">Giá trị thù lao đọc:</span>
+              <span id="tabProfileVnd" class="font-bold text-sky-700">0 VNĐ</span>
+            </div>
+          </div>
+
+          <div class="p-3 bg-storybook-parchment rounded-2xl border border-storybook-vintageNavy text-[11px] space-y-1">
+            <p class="font-bold text-storybook-vintageNavy"><i class="fa-solid fa-location-dot text-coral mr-1"></i> Hệ thống Trạm Đọc BookLab:</p>
+            <p class="text-gray-700">• Trạm BookLab SENDA: Tòa D19, KĐT Đặng Xá, Gia Lâm, Hà Nội</p>
+            <p class="text-gray-700">• Trạm BookLab Bình Yên: 1381/4 Hùng Vương, Buôn Hồ, Đắk Lắk</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-storybook-parchment border-t-4 border-storybook-vintageNavy z-40 px-2 py-1.5 flex justify-around shadow-lg">
+      <button type="button" onclick="switchTab('tab1')" id="navBtn-tab1" class="flex flex-col items-center justify-center w-20 py-1 rounded-xl text-storybook-vintageNavy font-bold text-[10px] bg-storybook-warmYellow border-2 border-storybook-vintageNavy shadow-sketchSm">
+        <i class="fa-solid fa-shoe-prints text-base mb-0.5"></i>
+        Lộ Trình
+      </button>
+      <button type="button" onclick="switchTab('tab2')" id="navBtn-tab2" class="flex flex-col items-center justify-center w-20 py-1 rounded-xl text-storybook-vintageNavy font-bold text-[10px]">
+        <i class="fa-solid fa-calendar-star fa-calendar-check text-base mb-0.5"></i>
+        Lịch Tour
+      </button>
+      <button type="button" onclick="switchTab('tab3')" id="navBtn-tab3" class="flex flex-col items-center justify-center w-20 py-1 rounded-xl text-storybook-vintageNavy font-bold text-[10px]">
+        <i class="fa-solid fa-book-open-reader text-base mb-0.5"></i>
+        Report Của Tôi
+      </button>
+      <button type="button" onclick="switchTab('tab4')" id="navBtn-tab4" class="flex flex-col items-center justify-center w-20 py-1 rounded-xl text-storybook-vintageNavy font-bold text-[10px]">
+        <i class="fa-solid fa-id-card text-base mb-0.5"></i>
+        Hồ Sơ
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= MODAL LÀM READING REPORT & CHẤM ĐIỂM TỰ ĐỘNG ================= -->
+  <div id="reportModal" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-3 overflow-y-auto">
+    <div class="bg-storybook-cream sketch-card w-full max-w-md p-4 shadow-sketchLg space-y-3 max-h-[92vh] overflow-y-auto my-auto">
+      <div class="flex justify-between items-start border-b-2 border-storybook-vintageNavy pb-2 gap-2">
+        <div>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="modalBookIdTag" class="bg-storybook-warmYellow text-[10px] font-bold px-2 py-0.5 rounded-full border border-storybook-vintageNavy">B1</span>
+            <span id="modalBookCatTag" class="bg-storybook-skyLight text-[10px] font-bold px-2 py-0.5 rounded-full border border-storybook-vintageNavy">Địa lý</span>
+            <span id="modalBookLitBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
+          </div>
+          <h3 id="modalBookTitle" class="font-display font-bold text-sm text-storybook-vintageNavy mt-1">Tên cuốn sách</h3>
+        </div>
+        <button type="button" onclick="closeReportModal()" class="text-xs font-bold bg-white px-2.5 py-1 rounded-xl border-2 border-storybook-vintageNavy">✕</button>
+      </div>
+
+      <!-- Chọn mẫu phiếu theo trình độ -->
+      <div class="p-2.5 bg-storybook-parchment rounded-2xl border-2 border-storybook-vintageNavy flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[10px] font-bold text-gray-600 uppercase">Mẫu phiếu áp dụng:</p>
+          <p id="activeTemplateName" class="font-display font-bold text-xs text-storybook-vintageNavy">RR-01 · Phiếu Khám Phá</p>
+        </div>
+        <select id="templateRoutingSelect" onchange="renderTemplatePrompts()" class="text-[10px] font-bold p-1.5 rounded-xl bg-white border-2 border-storybook-vintageNavy">
+          <option value="READER">Theo trình độ Reader</option>
+          <option value="BOOK">Theo trình độ Sách</option>
+        </select>
+      </div>
+
+      <!-- Form 4 phần câu hỏi -->
+      <form id="readingReportForm" onsubmit="handleReportSubmit(event)" class="space-y-2.5">
+        <div class="bg-white p-2.5 rounded-2xl border-2 border-storybook-vintageNavy">
+          <label id="lblSec1" class="block text-[11px] font-bold text-storybook-vintageNavy mb-1">1. Phần 1</label>
+          <textarea id="inpSec1" rows="2" required placeholder="Nhập câu trả lời của bạn..." class="w-full text-xs p-2 rounded-xl bg-storybook-cream border border-gray-300 outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div class="bg-white p-2.5 rounded-2xl border-2 border-storybook-vintageNavy">
+          <label id="lblSec2" class="block text-[11px] font-bold text-storybook-vintageNavy mb-1">2. Phần 2</label>
+          <textarea id="inpSec2" rows="2" required placeholder="Nhập câu trả lời của bạn..." class="w-full text-xs p-2 rounded-xl bg-storybook-cream border border-gray-300 outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div class="bg-white p-2.5 rounded-2xl border-2 border-storybook-vintageNavy">
+          <label id="lblSec3" class="block text-[11px] font-bold text-storybook-vintageNavy mb-1">3. Phần 3</label>
+          <textarea id="inpSec3" rows="2" required placeholder="Nhập câu trả lời của bạn..." class="w-full text-xs p-2 rounded-xl bg-storybook-cream border border-gray-300 outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div class="bg-white p-2.5 rounded-2xl border-2 border-storybook-vintageNavy">
+          <label id="lblSec4" class="block text-[11px] font-bold text-storybook-vintageNavy mb-1">4. Phần 4</label>
+          <textarea id="inpSec4" rows="2" required placeholder="Nhập câu trả lời của bạn..." class="w-full text-xs p-2 rounded-xl bg-storybook-cream border border-gray-300 outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div class="bg-white p-2.5 rounded-2xl border border-dashed border-storybook-vintageNavy">
+          <label class="block text-[10px] font-bold text-gray-600 mb-1">🖼️ Link ảnh vẽ tay / góc đọc sách (Tùy chọn):</label>
+          <input type="url" id="inpMediaUrl" placeholder="https://..." class="w-full text-xs p-1.5 rounded-lg bg-storybook-cream border border-gray-300 outline-none">
+        </div>
+
+        <!-- Kết quả chấm tự động -->
+        <div id="autoGradeResultCard" class="hidden p-3 bg-storybook-sageLight rounded-2xl border-2 border-storybook-vintageNavy space-y-1.5">
+          <div class="flex justify-between items-center">
+            <span class="font-display font-bold text-xs text-storybook-vintageNavy">🎉 KẾT QUẢ CHẤM TỰ ĐỘNG</span>
+            <span id="gradeTotalBadge" class="bg-storybook-warmYellow px-2.5 py-0.5 rounded-full border border-storybook-vintageNavy text-xs font-extrabold">0/100đ</span>
+          </div>
+          <p id="gradeDetailLine" class="text-[11px] font-bold text-gray-700"></p>
+          <p id="gradeCoinsRewardLine" class="text-xs font-extrabold text-emerald-700"></p>
+          <p id="gradeMentorNote" class="text-[11px] text-storybook-vintageNavy bg-white p-2 rounded-xl border border-emerald-300"></p>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeReportModal()" class="w-1/3 bg-gray-200 sketch-btn py-2.5 text-xs font-bold text-gray-700 rounded-xl">Đóng</button>
+          <button id="btnSaveReport" type="submit" class="w-2/3 bg-storybook-warmYellow sketch-btn py-2.5 text-xs font-bold text-storybook-vintageNavy rounded-xl">
+            ✨ Nộp Report &amp; Nhận B-coins
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL HỒ SƠ NHANH KHI BẤM TOP BAR ================= -->
+  <div id="profileModal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white sketch-card w-full max-w-xs p-4 shadow-sketchLg space-y-3 text-center">
+      <img id="quickModalAvatar" src="https://api.dicebear.com/7.x/bottts/svg?seed=BookLab" class="w-16 h-16 rounded-full border-2 border-storybook-vintageNavy mx-auto">
+      <h4 id="quickModalName" class="font-display font-bold text-sm text-storybook-vintageNavy">Reader</h4>
+      <p id="quickModalLevel" class="text-xs font-bold text-amber-700">L1 - Explorer</p>
+      <div class="p-2.5 bg-storybook-parchment rounded-xl border border-storybook-vintageNavy text-xs space-y-1">
+        <div>Số dư: <strong id="quickModalCoins" class="text-amber-700">0 B-coins</strong></div>
+        <div>Thù lao quy đổi: <strong id="quickModalVnd" class="text-sky-700">0 VNĐ</strong></div>
+      </div>
+      <button type="button" onclick="closeProfileModal()" class="w-full bg-storybook-warmYellow sketch-btn py-2 text-xs font-bold text-storybook-vintageNavy rounded-xl">
+        Đóng
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT CORE: ĐỌC / GHI GOOGLE SHEET API ================= -->
+  <script>
+    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyUAurMlu-WJ6haAFlJBVip5Vj75rFUaKlWO9OdCgXFSr39z_7EihmKvPVBK62lKDO8Mw/exec";
+    const BCOIN_RATE_VND = 5; // 1 B-coin = 5 VNĐ
+
+    const DEFAULT_LEVELS = [
+      { ID_Level: "L1", Title_Level: "Explorer", Bcoins_Base: 10 },
+      { ID_Level: "L2", Title_Level: "Builder", Bcoins_Base: 15 },
+      { ID_Level: "L3", Title_Level: "Tracker", Bcoins_Base: 20 },
+      { ID_Level: "L4", Title_Level: "Researcher", Bcoins_Base: 30 }
+    ];
+
+    const DEFAULT_TEMPLATES = [
+      {
+        Template_ID: "RR-01",
+        Title_Report: "Phiếu Khám Phá Hình Ảnh & Cảm Xúc",
+        Target_Level: "L1",
+        Prompt_Section_1: "1. Dấu ấn trang sách: Cảnh vật, con vật hoặc nhân vật em thích nhất?",
+        Prompt_Section_2: "2. 5W1H tinh gọn: Ở đâu? / Ai? / Chuyện gì xảy ra?",
+        Prompt_Section_3: "3. Think – Feel – Action: Em nghĩ gì, cảm thấy thế nào và muốn làm gì?",
+        Prompt_Section_4: "4. Từ vựng / Từ khóa bỏ túi: 2–3 từ em nhớ nhất trong sách."
+      },
+      {
+        Template_ID: "RR-02",
+        Title_Report: "Phiếu Xây Dựng Cốt Truyện & Từ Khóa",
+        Target_Level: "L2",
+        Prompt_Section_1: "1. Bản đồ 5 thành phần: Nhân vật – Bối cảnh – Vấn đề – Giải pháp – Kết quả.",
+        Prompt_Section_2: "2. Ý chính 1 câu: Tóm tắt nội dung sách bằng lời của em.",
+        Prompt_Section_3: "3. Sổ tay từ vựng: Ghi từ/cấu trúc hay, giải nghĩa và đặt 1 ví dụ.",
+        Prompt_Section_4: "4. Góc kết nối kỹ năng: Em học được bài học hoặc mẹo hay nào?"
+      },
+      {
+        Template_ID: "RR-03",
+        Title_Report: "Phiếu Truy Vết Dòng Thời Gian & Nhân Quả",
+        Target_Level: "L3",
+        Prompt_Section_1: "1. Mốc sự kiện & Bối cảnh: Liệt kê 3–4 bước ngoặt theo trình tự thời gian.",
+        Prompt_Section_2: "2. Sợi dây Nhân – Quả: Nguyên nhân dẫn đến sự kiện & hệ quả trực tiếp.",
+        Prompt_Section_3: "3. P-E-E-L rút gọn: Phẩm chất/bài học (Point), dẫn chứng (Evidence) & liên hệ (Link).",
+        Prompt_Section_4: "4. Câu hỏi mở rộng: Em muốn đặt thêm câu hỏi gì cho nhân vật/sự kiện?"
+      },
+      {
+        Template_ID: "RR-04",
+        Title_Report: "Phiếu Nghiên Cứu Phản Biện & Ứng Dụng",
+        Target_Level: "L4",
+        Prompt_Section_1: "1. Luận điểm (Claim): Thông điệp cốt lõi hoặc góc nhìn phản biện của em.",
+        Prompt_Section_2: "2. Bằng chứng (Evidence): Các dữ kiện, trích dẫn cụ thể trong sách.",
+        Prompt_Section_3: "3. Lập luận (Reasoning): Giải thích logic nối bằng chứng với luận điểm.",
+        Prompt_Section_4: "4. Đối chiếu & Kế hoạch 7 ngày: Góc nhìn đa chiều & 1 hành động áp dụng."
+      }
+    ];
+
+    let appDb = {
+      READERS: [],
+      BOOKS: [],
+      LEVEL_READER: [...DEFAULT_LEVELS],
+      REPORT_TEMPLATES: [...DEFAULT_TEMPLATES],
+      READING_SESSIONS: [],
+      REPORT_SUBMISSIONS: [],
+      READING_TOURS: []
+    };
+
+    let currentReader = null;
+    let activeBook = null;
+    let bookStatusFilter = "ALL"; // ALL | LIT | UNLIT
+    let sessionNotifications = [];
+
+    // Khởi chạy đồng bộ CSDL ngay khi mở trang
+    document.addEventListener("DOMContentLoaded", async () => {
+      await syncDatabase(false);
+      restoreSessionIfAny();
+    });
+
+    // =========================================================================
+    // 1. ĐỒNG BỘ DỮ LIỆU TỪ GOOGLE SHEET (GET) & PHÁT HIỆN THAY ĐỔI MỚI
+    // =========================================================================
+    async function syncDatabase(isManualRefresh = false) {
+      const syncIcon = document.getElementById("syncIcon");
+      const authSyncText = document.getElementById("authSyncText");
+      if (syncIcon) syncIcon.classList.add("fa-spin");
+      if (authSyncText) authSyncText.textContent = "Đang đồng bộ dữ liệu từ Google Sheet...";
+
+      // Chụp trạng thái trước khi tải để phát hiện bản ghi mới
+      const prevBookIds = new Set(appDb.BOOKS.map(b => String(b.ID_Book || "").trim()).filter(Boolean));
+      const prevTourIds = new Set(appDb.READING_TOURS.map(t => String(t.Tour_ID || "").trim()).filter(Boolean));
+      const prevBcoins = currentReader ? calculateReaderBcoins(currentReader.ID_Reader) : null;
+
+      const FALLBACK_READERS = [
+        {
+          ID_Reader: "R001",
+          User_Name: "minhkhoi",
+          Password: "",
+          Full_Name: "Nguyễn Minh Khôi",
+          Birth_Year: "2016",
+          Address: "BookLab SENDA",
+          Parents_Name: "Phụ huynh Minh Khôi",
+          Phone: "0981112233",
+          Station_ID: "BookLab SENDA",
+          ID_Level: "L1",
+          Title_Level: "Explorer",
+          Ví_Bcoins: 20
+        },
+        {
+          ID_Reader: "R002",
+          User_Name: "anhthu",
+          Password: "",
+          Full_Name: "Trần Anh Thư",
+          Birth_Year: "2015",
+          Address: "Trạm Bình Yên",
+          Parents_Name: "Phụ huynh Anh Thư",
+          Phone: "0984445566",
+          Station_ID: "Trạm Bình Yên",
+          ID_Level: "L2",
+          Title_Level: "Builder",
+          Ví_Bcoins: 35
+        }
+      ];
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 7000);
+        const res = await fetch(
+          GAS_API_URL + (GAS_API_URL.includes("?") ? "&" : "?") + "action=getAll&t=" + Date.now(),
+          { method: "GET", cache: "no-store", signal: controller.signal }
+        );
+        clearTimeout(timer);
+
+        const rawText = await res.text();
+        let json = {};
+        try { json = JSON.parse(rawText); } catch (_) { json = {}; }
+        const sheets = (json && json.sheets) || (json && json.data) || json || {};
+
+        let loadedFromSheet = false;
+        if (sheets && typeof sheets === "object") {
+          if (Array.isArray(sheets.READERS)) { appDb.READERS = sheets.READERS; loadedFromSheet = true; }
+          if (Array.isArray(sheets.BOOKS)) { appDb.BOOKS = sheets.BOOKS; loadedFromSheet = true; }
+          if (Array.isArray(sheets.LEVEL_READER) && sheets.LEVEL_READER.length > 0) {
+            appDb.LEVEL_READER = sheets.LEVEL_READER;
+          }
+          if (Array.isArray(sheets.REPORT_TEMPLATES) && sheets.REPORT_TEMPLATES.length > 0) {
+            appDb.REPORT_TEMPLATES = sheets.REPORT_TEMPLATES;
+          }
+          if (Array.isArray(sheets.READING_SESSIONS)) appDb.READING_SESSIONS = sheets.READING_SESSIONS;
+          if (Array.isArray(sheets.REPORT_SUBMISSIONS)) appDb.REPORT_SUBMISSIONS = sheets.REPORT_SUBMISSIONS;
+
+          const toursData = sheets.READING_TOURS || sheets.READING_TOUR_SCHEDULE || [];
+          if (Array.isArray(toursData)) appDb.READING_TOURS = toursData;
+        }
+
+        if (!loadedFromSheet && (!Array.isArray(appDb.READERS) || appDb.READERS.length === 0)) {
+          appDb.READERS = [...FALLBACK_READERS];
+        }
+
+        if (authSyncText) {
+          authSyncText.textContent = loadedFromSheet
+            ? `Đã kết nối Sheet (${appDb.READERS.length} Readers · ${appDb.BOOKS.length} Sách)`
+            : `Dùng dữ liệu mẫu (${appDb.READERS.length} Readers) — chưa đọc được JSON từ GAS`;
+        }
+      } catch (err) {
+        console.warn("Lỗi kết nối GET API:", err);
+        if (!Array.isArray(appDb.READERS) || appDb.READERS.length === 0) {
+          appDb.READERS = [...FALLBACK_READERS];
+        }
+        if (authSyncText) {
+          authSyncText.textContent = "Chưa kết nối được Google Sheet (đang mở Reader mẫu để test)";
+        }
+      } finally {
+        if (syncIcon) syncIcon.classList.remove("fa-spin");
+      }
+
+      renderSampleReadersChips();
+
+      if (currentReader) {
+        // Cập nhật lại bản ghi currentReader mới nhất từ CSDL
+        const refreshed = appDb.READERS.find(
+          r => String(r.ID_Reader || "").trim() === String(currentReader.ID_Reader || "").trim()
+        );
+        if (refreshed) {
+          currentReader = refreshed;
+          localStorage.setItem("booklab_reader_session", JSON.stringify(currentReader));
+        }
+
+        detectDatabaseChanges(prevBookIds, prevTourIds, prevBcoins, isManualRefresh);
+        refreshAllDashboardViews();
+      }
+    }
+
+    function detectDatabaseChanges(prevBookIds, prevTourIds, prevBcoins, isManualRefresh) {
+      let hasNewEvent = false;
+
+      // 1. Kiểm tra thay đổi về B-coins của Reader
+      if (prevBcoins !== null && currentReader) {
+        const nowBcoins = calculateReaderBcoins(currentReader.ID_Reader);
+        if (nowBcoins !== prevBcoins) {
+          const diff = nowBcoins - prevBcoins;
+          const sign = diff > 0 ? "+" : "";
+          pushStatelessNotification(
+            "🪙 Biến động Ví B-coins!",
+            `Số dư B-coins của bạn vừa thay đổi (${sign}${diff} B-coins), hiện đạt ${nowBcoins} B-coins (≈ ${(nowBcoins * BCOIN_RATE_VND).toLocaleString()} VNĐ). Ghé Trạm BookLab làm thêm nhiệm vụ nhé!`
+          );
+          hasNewEvent = true;
+        }
+      }
+
+      // 2. Kiểm tra xuất hiện sách mới trong BOOKS
+      if (prevBookIds.size > 0) {
+        const newBooks = appDb.BOOKS.filter(b => {
+          const id = String(b.ID_Book || "").trim();
+          return id && !prevBookIds.has(id);
+        });
+        newBooks.forEach(nb => {
+          pushStatelessNotification(
+            "📚 Sách mới vừa cập bến!",
+            `Kho BookLab vừa thêm cuốn "${nb.Title_Book || nb.ID_Book}". Mở bản đồ dấu chân để đọc và thắp sáng ngay!`
+          );
+          hasNewEvent = true;
+        });
+      }
+
+      // 3. Kiểm tra lịch tổ chức tour mới trong READING_TOURS
+      if (prevTourIds.size > 0) {
+        const newTours = appDb.READING_TOURS.filter(t => {
+          const id = String(t.Tour_ID || "").trim();
+          return id && !prevTourIds.has(id);
+        });
+        newTours.forEach(nt => {
+          pushStatelessNotification(
+            "🎫 Lịch Reading Tour mới!",
+            `Tour "${nt.Tour_Name || "Sự kiện đọc sách"}" sắp diễn ra tại ${nt.Station_ID || "Trạm BookLab"} (+${nt.Reward_Bcoins || 0} B-coins). Đăng ký tham gia ngay!`
+          );
+          hasNewEvent = true;
+        });
+      }
+
+      if (isManualRefresh && !hasNewEvent) {
+        showLiveCtaBanner("🔄", "Đã đồng bộ dữ liệu mới nhất!", "Kho sách, điểm report và lịch Reading Tour đã được cập nhật từ Google Sheet.");
+      }
+    }
+
+    function pushStatelessNotification(title, body) {
+      sessionNotifications.unshift({
+        title,
+        body,
+        time: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })
+      });
+      renderNotificationsDropdown();
+      showLiveCtaBanner("📣", title, body);
+    }
+
+    function showLiveCtaBanner(icon, title, body) {
+      document.getElementById("liveCtaIcon").textContent = icon;
+      document.getElementById("liveCtaTitle").textContent = title;
+      document.getElementById("liveCtaBody").textContent = body;
+      document.getElementById("liveCtaToast").classList.remove("hidden");
+    }
+
+    function renderNotificationsDropdown() {
+      const badge = document.getElementById("notifBadgeCount");
+      const container = document.getElementById("notifListContainer");
+      if (sessionNotifications.length === 0) {
+        badge.classList.add("hidden");
+        return;
+      }
+      badge.textContent = sessionNotifications.length;
+      badge.classList.remove("hidden");
+
+      container.innerHTML = sessionNotifications.map(n => `
+        <div class="p-2.5 bg-storybook-parchment rounded-xl border border-storybook-vintageNavy/40">
+          <div class="flex justify-between items-center">
+            <h5 class="font-bold text-storybook-vintageNavy text-[11px]">${escapeHtml(n.title)}</h5>
+            <span class="text-[9px] text-gray-500">${n.time}</span>
+          </div>
+          <p class="text-gray-700 text-[11px] mt-0.5">${escapeHtml(n.body)}</p>
+        </div>
+      `).join("");
+    }
+
+    function toggleNotifDropdown() {
+      document.getElementById("notifDropdown").classList.toggle("hidden");
+    }
+
+    // =========================================================================
+    // 2. ĐĂNG NHẬP & ĐĂNG KÝ THÀNH VIÊN MỚI (TỰ ĐỘNG LEVEL 1 - EXPLORER)
+    // =========================================================================
+    function toggleAuthTab(mode) {
+      document.getElementById("loginAlertBox").classList.add("hidden");
+      if (mode === "login") {
+        document.getElementById("loginForm").classList.remove("hidden");
+        document.getElementById("registerForm").classList.add("hidden");
+        document.getElementById("tabBtnLogin").className = "text-amber-600 border-b-2 border-amber-600 pb-1";
+        document.getElementById("tabBtnRegister").className = "text-gray-400 pb-1";
+      } else {
+        document.getElementById("loginForm").classList.add("hidden");
+        document.getElementById("registerForm").classList.remove("hidden");
+        document.getElementById("tabBtnRegister").className = "text-amber-600 border-b-2 border-amber-600 pb-1";
+        document.getElementById("tabBtnLogin").className = "text-gray-400 pb-1";
+      }
+    }
+
+    function renderSampleReadersChips() {
+      const box = document.getElementById("sampleUsersChips");
+      if (!appDb.READERS || appDb.READERS.length === 0) {
+        box.innerHTML = `<span class="text-gray-500 italic">Chưa có Reader trên Sheet — hãy chuyển sang tab "Đăng Ký Mới" để tạo tài khoản L1!</span>`;
+        return;
+      }
+      box.innerHTML = appDb.READERS.map(r => {
+        const key = r.User_Name || r.ID_Reader;
+        const name = r.Full_Name || key;
+        const lvl = r.ID_Level || "L1";
+        return `
+          <button type="button" onclick="quickFillLogin('${escapeHtml(key)}', '${escapeHtml(r.Password || "")}')"
+            class="bg-white hover:bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-500 font-bold text-amber-950">
+            ${escapeHtml(name)} (${escapeHtml(lvl)})
+          </button>
+        `;
+      }).join("");
+    }
+
+    function quickFillLogin(userKey, pass) {
+      document.getElementById("loginUserKey").value = userKey;
+      document.getElementById("loginPassword").value = pass;
+    }
+
+    function restoreSessionIfAny() {
+      try {
+        const raw = localStorage.getItem("booklab_reader_session");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const matched = appDb.READERS.find(
+            r => String(r.ID_Reader || "").trim() === String(parsed.ID_Reader || "").trim()
+          );
+          currentReader = matched || parsed;
+          enterDashboard();
+        }
+      } catch (_) {}
+    }
+
+    function normalizeKey(val) {
+      return String(val ?? "").trim().toLowerCase().replace(/^0+/, (m, offset, str) => (str.length === 1 ? "0" : ""));
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const rawKey = document.getElementById("loginUserKey").value.trim();
+      const key = rawKey.toLowerCase();
+      const pass = document.getElementById("loginPassword").value.trim();
+      const alertBox = document.getElementById("loginAlertBox");
+      alertBox.classList.add("hidden");
+
+      const normKey = normalizeKey(rawKey);
+      const matched = (appDb.READERS || []).find(r => {
+        const uName = String(r.User_Name ?? r.username ?? r.Username ?? "").trim().toLowerCase();
+        const rId = String(r.ID_Reader ?? r.Reader_ID ?? r.id_reader ?? "").trim().toLowerCase();
+        const phone = String(r.Phone ?? r.SDT ?? r.phone ?? "").trim().toLowerCase();
+        const fullName = String(r.Full_Name ?? r.Name ?? "").trim().toLowerCase();
+        return (
+          uName === key || rId === key || phone === key || (fullName && fullName === key) ||
+          (normKey && (normalizeKey(uName) === normKey || normalizeKey(rId) === normKey || normalizeKey(phone) === normKey))
+        );
+      });
+
+      if (!matched) {
+        alertBox.textContent = "Không tìm thấy tài khoản '" + rawKey + "' trong bảng READERS. Hãy thử chọn tài khoản mẫu bên dưới hoặc chuyển sang tab Đăng Ký Mới!";
+        alertBox.classList.remove("hidden");
+        return;
+      }
+
+      const dbPass = String(matched.Password ?? matched.password ?? "").trim();
+      if (dbPass !== "" && pass !== "" && dbPass !== pass) {
+        alertBox.textContent = "Mật khẩu chưa đúng (mật khẩu trên Sheet là '" + dbPass + "').";
+        alertBox.classList.remove("hidden");
+        return;
+      }
+
+      if (!matched.ID_Reader) matched.ID_Reader = matched.Reader_ID || ("R_" + Date.now());
+      if (!matched.Full_Name) matched.Full_Name = matched.User_Name || matched.ID_Reader;
+      if (!matched.ID_Level) matched.ID_Level = "L1";
+      if (!matched.Title_Level) matched.Title_Level = "Explorer";
+
+      currentReader = matched;
+      localStorage.setItem("booklab_reader_session", JSON.stringify(currentReader));
+      enterDashboard();
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitRegister");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1"></i> Đang khởi tạo tài khoản L1...`;
+
+      const fullName = document.getElementById("regFullName").value.trim();
+      const userName = (document.getElementById("regUserName").value.trim() || fullName.toLowerCase().replace(/[^a-z0-9]/g, ""));
+      const birthYear = document.getElementById("regBirthYear").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const station = document.getElementById("regStation").value;
+      const parentsName = document.getElementById("regParentsName").value.trim();
+      const password = document.getElementById("regPassword").value.trim() || "123456";
+
+      // Đảm bảo ID_Reader không trùng bất kỳ ID nào đã có
+      const existingIds = new Set(appDb.READERS.map(r => String(r.ID_Reader || "").trim()));
+      let idx = appDb.READERS.length + 1;
+      let newReaderId = "R" + String(idx).padStart(3, "0");
+      while (existingIds.has(newReaderId)) {
+        idx += 1;
+        newReaderId = "R" + String(idx).padStart(3, "0");
+      }
+
+      // Thành viên đăng ký mới tự động ở Level 1 - Explorer
+      const newReaderRecord = {
+        ID_Reader: newReaderId,
+        User_Name: userName,
+        Password: password,
+        Full_Name: fullName,
+        Birth_Year: birthYear,
+        Address: station,
+        Parents_Name: parentsName,
+        Phone: phone,
+        Email: "",
+        Station_ID: station,
+        ID_Level: "L1",
+        Title_Level: "Explorer",
+        Ví_Bcoins: 0
+      };
+
+      const payload = JSON.stringify({
+        sheet: "READERS",
+        table: "READERS",
+        action: "create",
+        data: newReaderRecord
+      });
+
+      let postOk = false;
+      try {
+        const resp = await fetch(GAS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: payload
+        });
+        postOk = resp.ok || resp.type === "opaque";
+      } catch (err) {
+        console.warn("POST text/plain lỗi, thử gửi qua form/no-cors:", err);
+        try {
+          await fetch(GAS_API_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: payload
+          });
+          postOk = true;
+        } catch (err2) {
+          console.warn("Lỗi ghi READERS lên Google Sheet:", err2);
+        }
+      }
+
+      appDb.READERS.push(newReaderRecord);
+      renderSampleReadersChips();
+      currentReader = newReaderRecord;
+      localStorage.setItem("booklab_reader_session", JSON.stringify(currentReader));
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-user-check mr-1"></i> Đăng Ký Thành Viên L1 - Explorer`;
+
+      enterDashboard();
+      pushStatelessNotification(
+        "🎉 Chào mừng thành viên mới!",
+        `Xin chào ${fullName} (${newReaderId})! Bạn đã gia nhập BookLab ở cấp độ Level 1 - Explorer` + (postOk ? " và đã gửi yêu cầu lưu vào Google Sheet." : " (đã lưu phiên local).")
+      );
+    }
+
+    function handleLogout() {
+      currentReader = null;
+      localStorage.removeItem("booklab_reader_session");
+      document.getElementById("mainDashboard").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+    }
+
+    function enterDashboard() {
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("mainDashboard").classList.remove("hidden");
+      populateBookCategories();
+      refreshAllDashboardViews();
+    }
+
+    function refreshAllDashboardViews() {
+      if (!currentReader) return;
+      renderHeaderAndWallet();
+      renderFootprintBooks();
+      renderUpcomingTours();
+      renderMyReportsHistory();
+      renderProfileTab();
+    }
+
+    // =========================================================================
+    // 3. TOP BAR, TIẾN ĐỘ ĐỌC & VÍ THÙ LAO (1 B-COIN = 5 VNĐ)
+    // =========================================================================
+    function getReaderSubmissions() {
+      if (!currentReader) return [];
+      const rId = String(currentReader.ID_Reader || "").trim().toLowerCase();
+      return appDb.REPORT_SUBMISSIONS.filter(
+        s => String(s.ID_Reader || "").trim().toLowerCase() === rId
+      );
+    }
+
+    function getLitBooksMap() {
+      const map = new Map();
+      getReaderSubmissions().forEach(sub => {
+        const bId = String(sub.ID_Book || "").trim();
+        if (!bId) return;
+        const score = Number(sub.Total_Score || 0);
+        const coins = Number(sub.Bcoins_Awarded || 0);
+        if (!map.has(bId)) {
+          map.set(bId, { bestScore: score, totalCoins: coins, count: 1 });
+        } else {
+          const cur = map.get(bId);
+          cur.bestScore = Math.max(cur.bestScore, score);
+          cur.totalCoins += coins;
+          cur.count += 1;
+        }
+      });
+      return map;
+    }
+
+    function calculateReaderBcoins(readerId) {
+      const rId = String(readerId || "").trim().toLowerCase();
+      const subsSum = appDb.REPORT_SUBMISSIONS
+        .filter(s => String(s.ID_Reader || "").trim().toLowerCase() === rId)
+        .reduce((sum, s) => sum + (Number(s.Bcoins_Awarded) || 0), 0);
+      const readerObj = appDb.READERS.find(r => String(r.ID_Reader || "").trim().toLowerCase() === rId);
+      const sheetCoins = Number(readerObj?.Ví_Bcoins || 0);
+      return Math.max(sheetCoins, subsSum);
+    }
+
+    function renderHeaderAndWallet() {
+      const u = currentReader;
+      const lvl = String(u.ID_Level || "L1").trim();
+      const lvlObj = appDb.LEVEL_READER.find(l => String(l.ID_Level).trim() === lvl);
+      const lvlTitle = u.Title_Level || lvlObj?.Title_Level || "Explorer";
+      const avatarUrl = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(u.Full_Name || u.ID_Reader)}`;
+
+      document.getElementById("topAvatarImg").src = avatarUrl;
+      document.getElementById("topUserName").textContent = u.Full_Name || u.User_Name || u.ID_Reader;
+      document.getElementById("topLevelBadge").textContent = lvl;
+      document.getElementById("topLevelTitle").textContent = `${lvl} - ${lvlTitle} 🧭`;
+
+      const badge = document.getElementById("topLevelBadge");
+      const colorByLvl = { L1: "bg-level-l1", L2: "bg-level-l2", L3: "bg-level-l3", L4: "bg-level-l4" };
+      badge.className = `absolute -bottom-1 -right-1 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-storybook-vintageNavy ${colorByLvl[lvl] || "bg-level-l1"}`;
+
+      // Tiến độ chinh phục lộ trình
+      const totalBooks = appDb.BOOKS.length;
+      const litMap = getLitBooksMap();
+      const litCount = appDb.BOOKS.filter(b => litMap.has(String(b.ID_Book || "").trim())).length;
+      const pct = totalBooks > 0 ? Math.round((litCount / totalBooks) * 100) : 0;
+
+      document.getElementById("progressPercentBadge").textContent = `${pct}%`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+      document.getElementById("litBooksCountText").textContent = `${litCount} cuốn`;
+      document.getElementById("totalBooksCountText").textContent = `${totalBooks} cuốn`;
+
+      // Ví B-coins & quy đổi 1 B-coin = 5 VNĐ
+      const totalBcoins = calculateReaderBcoins(u.ID_Reader);
+      const totalVnd = totalBcoins * BCOIN_RATE_VND;
+      document.getElementById("bcoinsDisplay").innerHTML = `${totalBcoins.toLocaleString()} <span class="text-xs font-bold text-amber-600">B-coins</span>`;
+      document.getElementById("vndDisplay").innerHTML = `≈ ${totalVnd.toLocaleString()} VNĐ <span class="text-[10px] text-gray-600 font-normal">(1 B-coin = ${BCOIN_RATE_VND} VNĐ)</span>`;
+    }
+
+    // =========================================================================
+    // 4. TRÍCH XUẤT SÁCH & SẮP XẾP THEO SEQUENCE_ORDER THÀNH LỘ TRÌNH DẤU CHÂN
+    // =========================================================================
+    function populateBookCategories() {
+      const sel = document.getElementById("categorySelect");
+      const cats = Array.from(
+        new Set(appDb.BOOKS.map(b => String(b["Thể loại"] || b.Book_Type || "").trim()).filter(Boolean))
+      );
+      sel.innerHTML = `<option value="ALL">Mọi thể loại</option>` +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    }
+
+    function setBookFilter(mode) {
+      bookStatusFilter = mode;
+      ["ALL", "LIT", "UNLIT"].forEach(m => {
+        const btn = document.getElementById(`btnFilter${m}`);
+        if (m === mode) {
+          btn.className = "px-2 py-1 rounded-lg text-[10px] font-bold bg-storybook-warmYellow border border-storybook-vintageNavy";
+        } else {
+          btn.className = "px-2 py-1 rounded-lg text-[10px] font-bold bg-white border border-gray-400";
+        }
+      });
+      renderFootprintBooks();
+    }
+
+    function renderFootprintBooks() {
+      const container = document.getElementById("footprintBooksList");
+      const litMap = getLitBooksMap();
+      const catFilter = document.getElementById("categorySelect").value;
+
+      // Sắp xếp thứ tự sách theo Sequence_Order
+      const sortedBooks = [...appDb.BOOKS].sort((a, b) => {
+        const seqA = String(a.Sequence_Order || a.ID_Book || "");
+        const seqB = String(b.Sequence_Order || b.ID_Book || "");
+        return seqA.localeCompare(seqB, "vi", { numeric: true });
+      });
+
+      const filtered = sortedBooks.filter(book => {
+        const bId = String(book.ID_Book || "").trim();
+        const isLit = litMap.has(bId);
+        if (bookStatusFilter === "LIT" && !isLit) return false;
+        if (bookStatusFilter === "UNLIT" && isLit) return false;
+        const cat = String(book["Thể loại"] || book.Book_Type || "").trim();
+        if (catFilter !== "ALL" && cat !== catFilter) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-gray-500 py-8 font-bold">Không có cuốn sách nào phù hợp bộ lọc.</p>`;
+        return;
+      }
+
+      const zigZagAligns = ["justify-start pr-5", "justify-end pl-5", "justify-center px-2"];
+
+      container.innerHTML = filtered.map((book, idx) => {
+        const bId = String(book.ID_Book || "").trim();
+        const title = String(book.Title_Book || "Chưa có tên").trim();
+        const cat = String(book["Thể loại"] || book.Book_Type || "Khác").trim();
+        const lvl = String(book.Level_Reader || "L1").trim();
+        const seq = String(book.Sequence_Order || idx + 1).trim();
+
+        const litInfo = litMap.get(bId);
+        const isLit = Boolean(litInfo);
+        const alignClass = zigZagAligns[idx % zigZagAligns.length];
+
+        return `
+          <div class="flex ${alignClass}">
+            <div onclick='openBookReportModal(${JSON.stringify(book).replace(/'/g, "&#39;")})'
+              class="paw-card cursor-pointer w-full max-w-[300px] p-3 rounded-3xl ${isLit ? "book-lit" : "book-unlit"}">
+              <div class="flex items-center space-x-2.5">
+                <div class="w-11 h-11 rounded-2xl bg-white border-2 border-storybook-vintageNavy flex flex-col items-center justify-center shrink-0 shadow-sketchSm">
+                  <span class="text-base leading-none">${isLit ? "🐾" : "👣"}</span>
+                  <span class="text-[9px] font-extrabold text-amber-800 mt-0.5">#${idx + 1}</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1 flex-wrap">
+                    <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-white border border-storybook-vintageNavy">${escapeHtml(bId)}</span>
+                    <span class="text-[9px] font-bold px-1.5 py-0.2 rounded bg-storybook-skyLight border border-storybook-vintageNavy">${escapeHtml(cat)}</span>
+                    <span class="text-[9px] font-bold text-gray-600">· ${escapeHtml(lvl)}</span>
+                  </div>
+                  <h4 class="font-display font-bold text-xs text-storybook-vintageNavy leading-snug mt-1 line-clamp-2">
+                    ${escapeHtml(title)}
+                  </h4>
+                </div>
+              </div>
+              <div class="mt-2 pt-1.5 border-t border-storybook-vintageNavy/20 flex justify-between items-center text-[10px]">
+                <span class="font-mono text-gray-600">Thứ tự: ${escapeHtml(seq)}</span>
+                ${
+                  isLit
+                    ? `<span class="bg-storybook-sageDark text-white font-bold px-2 py-0.5 rounded-full border border-storybook-vintageNavy">✨ Đã đọc (${litInfo.bestScore}đ)</span>`
+                    : `<span class="bg-gray-300 text-gray-700 font-bold px-2 py-0.5 rounded-full border border-gray-500">⬜ Viết Report</span>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 5. LÀM REPORT TRỰC TIẾP, TÍNH ĐIỂM TỰ ĐỘNG & UPDATE VÀO CSDL GOOGLE SHEET
+    // =========================================================================
+    function openBookReportModal(book) {
+      activeBook = book;
+      const bId = String(book.ID_Book || "").trim();
+      const cat = String(book["Thể loại"] || book.Book_Type || "Khác").trim();
+      const litMap = getLitBooksMap();
+      const litInfo = litMap.get(bId);
+
+      document.getElementById("modalBookIdTag").textContent = bId;
+      document.getElementById("modalBookCatTag").textContent = cat;
+      document.getElementById("modalBookTitle").textContent = book.Title_Book || bId;
+
+      const litBadge = document.getElementById("modalBookLitBadge");
+      if (litInfo) {
+        litBadge.textContent = `✨ Đã sáng đèn (${litInfo.bestScore}đ)`;
+        litBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-storybook-sageDark text-white border border-storybook-vintageNavy";
+      } else {
+        litBadge.textContent = "⬜ Chưa làm Report";
+        litBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-200 text-gray-700 border border-gray-400";
+      }
+
+      document.getElementById("readingReportForm").reset();
+      document.getElementById("templateRoutingSelect").value = "READER";
+      document.getElementById("autoGradeResultCard").classList.add("hidden");
+      renderTemplatePrompts();
+
+      document.getElementById("reportModal").classList.remove("hidden");
+    }
+
+    function closeReportModal() {
+      document.getElementById("reportModal").classList.add("hidden");
+      activeBook = null;
+    }
+
+    function resolveTemplateForCurrentSelection() {
+      const mode = document.getElementById("templateRoutingSelect").value;
+      const readerLvl = String(currentReader?.ID_Level || "L1").trim();
+      const bookLvl = String(activeBook?.Level_Reader || "L1").trim();
+      const targetLvl = mode === "BOOK" ? bookLvl : readerLvl;
+
+      const tplIdMap = { L1: "RR-01", L2: "RR-02", L3: "RR-03", L4: "RR-04" };
+      const tplId = tplIdMap[targetLvl] || "RR-01";
+
+      return (
+        appDb.REPORT_TEMPLATES.find(t => String(t.Template_ID).trim() === tplId) ||
+        DEFAULT_TEMPLATES.find(t => t.Template_ID === tplId) ||
+        DEFAULT_TEMPLATES[0]
+      );
+    }
+
+    function renderTemplatePrompts() {
+      const tpl = resolveTemplateForCurrentSelection();
+      document.getElementById("activeTemplateName").textContent = `${tpl.Template_ID} · ${tpl.Title_Report || "Phiếu Report"}`;
+      document.getElementById("lblSec1").textContent = tpl.Prompt_Section_1 || "1. Phần 1";
+      document.getElementById("lblSec2").textContent = tpl.Prompt_Section_2 || "2. Phần 2";
+      document.getElementById("lblSec3").textContent = tpl.Prompt_Section_3 || "3. Phần 3";
+      document.getElementById("lblSec4").textContent = tpl.Prompt_Section_4 || "4. Phần 4";
+    }
+
+    function computeAutoGrade(tplId, readerLvl, s1, s2, s3, s4) {
+      const answers = [s1, s2, s3, s4].map(x => String(x || "").trim());
+
+      // 1. Score_Completion (30đ)
+      let comp = 0;
+      answers.forEach(a => {
+        if (a.length >= 6 && !/^(.)\1{4,}$/.test(a)) comp += 7.5;
+        else if (a.length > 0) comp += 3;
+      });
+      const scoreCompletion = Math.min(30, Math.round(comp));
+
+      // 2. Score_Thinking (40đ)
+      const fullText = answers.join(" ").toLowerCase();
+      const words = fullText.split(/\s+/).filter(Boolean).length;
+      let think = Math.min(24, Math.floor(words / 3));
+      const keywordsByTpl = {
+        "RR-01": ["vui", "buồn", "thích", "yêu", "bất ngờ", "thương", "tò mò", "nghĩ", "muốn", "giúp"],
+        "RR-02": ["nhân vật", "vấn đề", "giải pháp", "kết quả", "bài học", "ví dụ", "nghĩa là"],
+        "RR-03": ["vì", "nên", "do đó", "dẫn đến", "nguyên nhân", "kết quả", "bài học", "nhận ra"],
+        "RR-04": ["luận điểm", "bằng chứng", "lập luận", "bởi vì", "tuy nhiên", "áp dụng", "thực tế"]
+      };
+      const kws = keywordsByTpl[tplId] || keywordsByTpl["RR-01"];
+      const hits = kws.filter(k => fullText.includes(k)).length;
+      think += Math.min(16, hits * 4);
+      const scoreThinking = Math.min(40, think);
+
+      // 3. Score_Expression (30đ)
+      const minLenMap = { L1: 40, L2: 90, L3: 150, L4: 210 };
+      const targetLen = minLenMap[readerLvl] || 60;
+      const totalLen = answers.reduce((acc, a) => acc + a.length, 0);
+      let expr = Math.round(Math.min(1, totalLen / targetLen) * 22);
+      if (/[.!?…\n]/.test(fullText)) expr += 4;
+      if (answers.some(a => /^[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/.test(a))) expr += 4;
+      const scoreExpression = Math.min(30, expr);
+
+      const totalScore = scoreCompletion + scoreThinking + scoreExpression;
+
+      // Quy đổi B-coins theo cấp độ
+      const lvlObj = appDb.LEVEL_READER.find(l => String(l.ID_Level).trim() === readerLvl);
+      const baseCoins = Number(lvlObj?.Bcoins_Base || 10);
+      let bcoinsAwarded = baseCoins;
+      let feedback = "";
+
+      if (totalScore >= 85) {
+        bcoinsAwarded = baseCoins + 5;
+        feedback = "Xuất sắc! Bài report mạch lạc, giàu tư duy và được thưởng thêm +5 B-coins.";
+      } else if (totalScore >= 65) {
+        bcoinsAwarded = baseCoins;
+        feedback = "Hoàn thành tốt! Bạn đã nắm chắc nội dung sách. Hãy viết thêm dẫn chứng để đạt ≥85 điểm nhé!";
+      } else {
+        bcoinsAwarded = Math.max(2, Math.round(baseCoins * 0.5));
+        feedback = "Ghi nhận nỗ lực của bạn! Hãy mở rộng câu trả lời ở mỗi phần để nhận trọn vẹn B-coins nhé.";
+      }
+
+      return { scoreCompletion, scoreThinking, scoreExpression, totalScore, bcoinsAwarded, feedback };
+    }
+
+    async function handleReportSubmit(e) {
+      e.preventDefault();
+      if (!activeBook || !currentReader) return;
+
+      const btn = document.getElementById("btnSaveReport");
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang chấm điểm & lưu vào Google Sheet...";
+
+      const tpl = resolveTemplateForCurrentSelection();
+      const readerLvl = String(currentReader.ID_Level || "L1").trim();
+
+      const s1 = document.getElementById("inpSec1").value.trim();
+      const s2 = document.getElementById("inpSec2").value.trim();
+      const s3 = document.getElementById("inpSec3").value.trim();
+      const s4 = document.getElementById("inpSec4").value.trim();
+      const mediaUrl = document.getElementById("inpMediaUrl").value.trim();
+
+      const graded = computeAutoGrade(tpl.Template_ID, readerLvl, s1, s2, s3, s4);
+      const nowStr = formatNowDateTime();
+      const subId = "SUB" + String(appDb.REPORT_SUBMISSIONS.length + 1).padStart(3, "0");
+      const sesId = "S" + String(appDb.READING_SESSIONS.length + 1).padStart(3, "0");
+
+      const submissionPayload = {
+        Submission_ID: subId,
+        Session_ID: sesId,
+        ID_Reader: currentReader.ID_Reader,
+        ID_Book: activeBook.ID_Book,
+        Template_ID: tpl.Template_ID,
+        Submitted_At: nowStr,
+        Answer_Sec_1: s1,
+        Answer_Sec_2: s2,
+        Answer_Sec_3: s3,
+        Answer_Sec_4: s4,
+        Media_URL: mediaUrl,
+        Score_Completion: graded.scoreCompletion,
+        Score_Thinking: graded.scoreThinking,
+        Score_Expression: graded.scoreExpression,
+        Total_Score: graded.totalScore,
+        Mentor_Feedback: graded.feedback,
+        Bcoins_Awarded: graded.bcoinsAwarded,
+        Mentor_ID: "AUTO_BOT",
+        Graded_At: nowStr
+      };
+
+      // Ghi trực tiếp vào Google Sheet REPORT_SUBMISSIONS
+      try {
+        await fetch(GAS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            sheet: "REPORT_SUBMISSIONS",
+            data: submissionPayload
+          })
+        });
+      } catch (err) {
+        console.warn("Lỗi gửi POST REPORT_SUBMISSIONS:", err);
+      }
+
+      appDb.REPORT_SUBMISSIONS.push(submissionPayload);
+      currentReader.Ví_Bcoins = calculateReaderBcoins(currentReader.ID_Reader);
+      localStorage.setItem("booklab_reader_session", JSON.stringify(currentReader));
+
+      // Hiển thị kết quả chấm ngay trong Modal
+      document.getElementById("autoGradeResultCard").classList.remove("hidden");
+      document.getElementById("gradeTotalBadge").textContent = `${graded.totalScore}/100đ`;
+      document.getElementById("gradeDetailLine").textContent =
+        `Hoàn thiện: ${graded.scoreCompletion}/30 · Tư duy: ${graded.scoreThinking}/40 · Biểu đạt: ${graded.scoreExpression}/30`;
+      document.getElementById("gradeCoinsRewardLine").textContent =
+        `🪙 Cộng ngay +${graded.bcoinsAwarded} B-coins (≈ ${(graded.bcoinsAwarded * BCOIN_RATE_VND).toLocaleString()} VNĐ)`;
+      document.getElementById("gradeMentorNote").textContent = graded.feedback;
+
+      refreshAllDashboardViews();
+
+      pushStatelessNotification(
+        `🪙 +${graded.bcoinsAwarded} B-coins từ sách "${activeBook.Title_Book}"!`,
+        `Bạn đạt ${graded.totalScore}/100 điểm và đã thắp sáng thêm 1 dấu chân trên hành trình đọc!`
+      );
+
+      btn.disabled = false;
+      btn.textContent = "✨ Nộp Report & Nhận B-coins";
+    }
+
+    // =========================================================================
+    // 6. LỊCH READING TOUR SẮP DIỄN RA & NHẬT KÝ REPORT
+    // =========================================================================
+    function renderUpcomingTours() {
+      const container = document.getElementById("upcomingToursContainer");
+      const now = new Date();
+
+      const tours = appDb.READING_TOURS.filter(t => {
+        const status = String(t.Status || "").trim().toLowerCase();
+        if (status === "đã kết thúc" || status === "hủy") return false;
+        const rawDate = t.Start_Datetime || t.Start_Date || t.Date;
+        if (rawDate) {
+          const d = new Date(String(rawDate).replace(" ", "T"));
+          if (!isNaN(d.getTime()) && d < now && status !== "sắp diễn ra") return false;
+        }
+        return true;
+      });
+
+      if (tours.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white sketch-card p-4 text-center text-xs text-gray-500 font-bold">
+            Hiện chưa có lịch Reading Tour sắp diễn ra. Ghé Trạm BookLab để nhận thông báo mới nhất nhé!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = tours.map(t => `
+        <div class="bg-white sketch-card p-3.5 shadow-sketch space-y-1.5">
+          <div class="flex justify-between items-start gap-2">
+            <h4 class="font-display font-bold text-xs text-storybook-vintageNavy">🎫 ${escapeHtml(t.Tour_Name || "Reading Tour BookLab")}</h4>
+            <span class="bg-storybook-warmYellow px-2 py-0.5 rounded-full border border-storybook-vintageNavy text-[10px] font-extrabold shrink-0">
+              +${Number(t.Reward_Bcoins || 0)} B-coins
+            </span>
+          </div>
+          <p class="text-[11px] font-bold text-sky-800">🕒 ${escapeHtml(String(t.Start_Datetime || t.Start_Date || "Sắp diễn ra"))}</p>
+          <p class="text-[11px] font-bold text-amber-800">📍 ${escapeHtml(String(t.Station_ID || "Trạm BookLab"))}</p>
+          <p class="text-[11px] text-gray-600">${escapeHtml(String(t.Description || "Trải nghiệm đọc sách tương tác và săn B-coins tại trạm."))}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderMyReportsHistory() {
+      const container = document.getElementById("myReportsHistoryList");
+      const subs = getReaderSubmissions();
+
+      if (subs.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white sketch-card p-4 text-center text-xs text-gray-500 font-bold">
+            Bạn chưa nộp bài Reading Report nào. Hãy quay lại tab Lộ Trình và chọn một cuốn sách nhé!
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = [...subs].reverse().map(s => {
+        const book = appDb.BOOKS.find(b => String(b.ID_Book).trim() === String(s.ID_Book).trim());
+        const bookTitle = book ? book.Title_Book : s.ID_Book;
+        return `
+          <div class="bg-white sketch-card p-3 shadow-sketchSm space-y-1">
+            <div class="flex justify-between items-start gap-2">
+              <h4 class="font-display font-bold text-xs text-storybook-vintageNavy">${escapeHtml(bookTitle)}</h4>
+              <span class="bg-storybook-warmYellow px-2 py-0.5 rounded-full border border-storybook-vintageNavy text-[10px] font-extrabold shrink-0">
+                ${Number(s.Total_Score || 0)}/100đ · +${Number(s.Bcoins_Awarded || 0)} xu
+              </span>
+            </div>
+            <p class="text-[10px] text-gray-500 font-mono">Mẫu ${escapeHtml(s.Template_ID || "RR-01")} · ${escapeHtml(s.Submitted_At || "")}</p>
+            <p class="text-[11px] text-gray-700 line-clamp-2">${escapeHtml(s.Answer_Sec_1 || "")}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderProfileTab() {
+      const u = currentReader;
+      const lvl = String(u.ID_Level || "L1").trim();
+      const lvlObj = appDb.LEVEL_READER.find(l => String(l.ID_Level).trim() === lvl);
+      const lvlTitle = u.Title_Level || lvlObj?.Title_Level || "Explorer";
+      const coins = calculateReaderBcoins(u.ID_Reader);
+      const vnd = coins * BCOIN_RATE_VND;
+      const avatar = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(u.Full_Name || u.ID_Reader)}`;
+
+      document.getElementById("tabProfileAvatar").src = avatar;
+      document.getElementById("tabProfileName").textContent = u.Full_Name || u.User_Name;
+      document.getElementById("tabProfileId").textContent = `ID_Reader: ${u.ID_Reader} · User: ${u.User_Name || "-"}`;
+      document.getElementById("tabProfileLevel").textContent = `${lvl} - ${lvlTitle}`;
+      document.getElementById("tabProfileStation").textContent = u.Station_ID || u.Address || "BookLab SENDA";
+      document.getElementById("tabProfileParent").textContent = u.Parents_Name || "-";
+      document.getElementById("tabProfilePhone").textContent = u.Phone || "-";
+      document.getElementById("tabProfileCoins").textContent = `${coins.toLocaleString()} B-coins`;
+      document.getElementById("tabProfileVnd").textContent = `${vnd.toLocaleString()} VNĐ`;
+
+      // Quick Profile Modal
+      document.getElementById("quickModalAvatar").src = avatar;
+      document.getElementById("quickModalName").textContent = u.Full_Name || u.User_Name;
+      document.getElementById("quickModalLevel").textContent = `${lvl} - ${lvlTitle}`;
+      document.getElementById("quickModalCoins").textContent = `${coins.toLocaleString()} B-coins`;
+      document.getElementById("quickModalVnd").textContent = `${vnd.toLocaleString()} VNĐ`;
+    }
+
+    // =========================================================================
+    // 7. ĐIỀU HƯỚNG TAB & TIỆN ÍCH
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.add("hidden"));
+      document.getElementById(tabId).classList.remove("hidden");
+
+      ["tab1", "tab2", "tab3", "tab4"].forEach(id => {
+        const btn = document.getElementById(`navBtn-${id}`);
+        if (id === tabId) {
+          btn.className = "flex flex-col items-center justify-center w-20 py-1 rounded-xl text-storybook-vintageNavy font-bold text-[10px] bg-storybook-warmYellow border-2 border-storybook-vintageNavy shadow-sketchSm";
+        } else {
+          btn.className = "flex flex-col items-center justify-center w-20 py-1 rounded-xl text-storybook-vintageNavy font-bold text-[10px]";
+        }
+      });
+    }
+
+    function openProfileModal() {
+      renderProfileTab();
+      document.getElementById("profileModal").classList.remove("hidden");
+    }
+
+    function closeProfileModal() {
+      document.getElementById("profileModal").classList.add("hidden");
+    }
+
+    function formatNowDateTime() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+  </script>
+</body>
+</html>
